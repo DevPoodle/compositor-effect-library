@@ -24,7 +24,7 @@ func _render_callback(_callback_type: int, render_data: RenderData) -> void:
 	
 	var inv_proj_mat := render_data.get_render_scene_data().get_cam_projection().inverse()
 	var inv_proj_mat_array := PackedVector4Array([inv_proj_mat.x, inv_proj_mat.y, inv_proj_mat.z, inv_proj_mat.w])
-	var raster_size := PackedFloat32Array([size.x, size.y, 0.0, 0.0])
+	var raster_size := PackedFloat32Array([size.x, size.y])
 	
 	var push_constants := inv_proj_mat_array.to_byte_array()
 	push_constants.append_array(raster_size.to_byte_array())
